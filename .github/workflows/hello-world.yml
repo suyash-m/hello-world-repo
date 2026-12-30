@@ -11,5 +11,5 @@ jobs:
     - name: "Get matrix"
       env:
         GITHUB_CONTEXT: ${{ matrix.context }}
-      run: echo " Check ${{ toJson( env.GITHUB_CONTEXT}})}}"
+      run: echo " Check ${{ toJson( env.GITHUB_CONTEXT) }}"
       
