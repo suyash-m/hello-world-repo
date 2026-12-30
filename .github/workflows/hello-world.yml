@@ -8,11 +8,9 @@ jobs:
      GITHUB_CONTEXT: ${{ toJson(github) }}
    strategy:
      matrix:
-       name: ["saan", "sup" , "av"]
+       context: ["github", "env" , "vars", "steps", "runner","secrets"]
    steps:
-    - name: "Get github context"
-      run: echo "Display github context ${{env.GITHUB_CONTEXT}} "
 
     - name: "Get matrix"
-      run: echo " Check ${{ matrix.name}}"
+      run: echo " Check ${{ toJson(matrix.context)}}"
       
