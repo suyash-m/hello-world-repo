@@ -4,13 +4,12 @@ on: workflow_dispatch
 jobs:
   showcontext:
    runs-on: ubuntu-latest
-   env:
-     GITHUB_CONTEXT: ${{ toJson(github) }}
    strategy:
      matrix:
        context: ["github", "env" , "vars", "steps", "runner","secrets"]
    steps:
-
     - name: "Get matrix"
-      run: echo " Check ${{ toJson(matrix.context)}}"
+      env:
+        GITHUB_CONTEXT: ${{ matrix.context }}
+      run: echo " Check ${{ toJson( env.GITHUB_CONTEXT}})}}"
       
