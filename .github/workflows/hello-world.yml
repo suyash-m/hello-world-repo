@@ -1,11 +1,18 @@
-name: "Hello World"
-on: 
- push:
-  branches:
-    - main
+name: "Github context"
+on:
+ workflow_dispatch:
 jobs:
-  hello-job:
+  showcontext:
    runs-on: ubuntu-latest
+   env:
+     GITHUB_CONTEXT: ${{ toJson(github) }}
+   strategy:
+     matrix:
+       name: ["saan", "sup" , "av"]
    steps:
-     - name: Echo text
-       run: echo "Hello, world!"
+    - name: "Get github context"
+      run: echo "Display github context ${{env.GITHUB_CONTEXT}} "
+
+    - name: "Get matrix"
+      run: echo " Check ${{ matrix.name}}"
+      
